@@ -1,0 +1,407 @@
+
+/* ==============================
+   GLOBAL
+============================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #F4F8FD;
+  color: #163B65;
+}
+
+/* ==============================
+   APP CONTAINER
+============================== */
+
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==============================
+   HEADER
+============================== */
+
+.header {
+  width: 100%;
+  min-height: 85px;
+  padding: 16px 7%;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 12px rgba(22, 59, 101, 0.08);
+  position: relative;
+  z-index: 1;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #163B65;
+}
+
+.brand-icon {
+  width: 43px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #2563A6;
+  color: white;
+  border-radius: 12px;
+  font-size: 24px;
+}
+
+.brand h2 {
+  font-size: 21px;
+  margin: 0;
+}
+
+.brand p {
+  color: #7890AA;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.header nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.header-label {
+  color: #456789;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.header-label:hover {
+  color: #2563A6;
+}
+
+/* ==============================
+   MAIN CONTENT
+============================== */
+
+.main-content {
+  width: 100%;
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 45px 25px;
+  flex: 1;
+}
+
+.welcome {
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  color: #3B82C4;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.welcome h1 {
+  color: #163B65;
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.welcome > p:last-child {
+  color: #7890AA;
+  line-height: 1.6;
+}
+
+/* ==============================
+   SUMMARY CARD
+============================== */
+
+.summary-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  max-width: 320px;
+  padding: 20px 23px;
+  margin-bottom: 25px;
+  background: #FFFFFF;
+  border: 1px solid #E1ECF7;
+  border-radius: 14px;
+  box-shadow: 0 5px 18px rgba(22, 59, 101, 0.05);
+}
+
+.summary-icon {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #EAF3FC;
+  border-radius: 13px;
+  font-size: 25px;
+}
+
+.summary-card p {
+  color: #7890AA;
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.summary-card h2 {
+  color: #163B65;
+  font-size: 27px;
+}
+
+/* ==============================
+   DATA SECTION
+============================== */
+
+.data-section {
+  width: 100%;
+  background: #FFFFFF;
+  border: 1px solid #E1ECF7;
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 5px 20px rgba(22, 59, 101, 0.04);
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.section-heading h2 {
+  color: #163B65;
+  font-size: 20px;
+  margin-bottom: 7px;
+}
+
+.section-heading p {
+  color: #7890AA;
+  font-size: 13px;
+}
+
+/* ==============================
+   TABLE
+============================== */
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 5px;
+}
+
+th {
+  background: #EAF3FC;
+  color: #163B65;
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
+}
+
+th,
+td {
+  padding: 15px 13px;
+  border-bottom: 1px solid #E7EEF6;
+  font-size: 13px;
+}
+
+td {
+  color: #526B85;
+}
+
+tbody tr:hover td {
+  background: #F8FBFF;
+}
+
+.empty-data {
+  text-align: center;
+  padding: 35px 15px;
+  color: #7890AA;
+}
+
+.empty-icon {
+  display: block;
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.empty-data strong {
+  display: block;
+  color: #456789;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.empty-data p {
+  font-size: 12px;
+}
+
+/* ==============================
+   MESSAGE
+============================== */
+
+.message {
+  padding: 20px;
+  text-align: center;
+  color: #7890AA;
+  font-size: 14px;
+}
+
+.message.error {
+  color: #DC2626;
+}
+
+/* ==============================
+   FORM REGISTER
+============================== */
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 550px;
+  margin: 0 auto;
+  padding: 28px;
+}
+
+.auth-form label {
+  color: #163B65;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.auth-form input {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid #DCEEFF;
+  border-radius: 9px;
+  background: #F4F8FD;
+  color: #163B65;
+  font-size: 14px;
+  outline: none;
+}
+
+.auth-form input:focus {
+  border-color: #3B82C4;
+  box-shadow: 0 0 0 3px rgba(59, 130, 196, 0.12);
+}
+
+.auth-form button {
+  margin-top: 15px;
+  padding: 14px;
+  border: none;
+  border-radius: 9px;
+  background: #2563A6;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.auth-form button:hover {
+  background: #163B65;
+}
+
+.auth-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.form-error {
+  color: #DC2626;
+  font-size: 14px;
+}
+
+.form-success {
+  color: #15803D;
+  font-size: 14px;
+}
+
+.auth-link {
+  text-align: center;
+  color: #64748B;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+.auth-link a {
+  color: #2563A6;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* ==============================
+   FOOTER
+============================== */
+
+.footer {
+  padding: 22px;
+  background: #FFFFFF;
+  color: #7890AA;
+  text-align: center;
+  font-size: 13px;
+  border-top: 1px solid #E1ECF7;
+  margin-top: auto;
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 600px) {
+  .header {
+    padding: 15px 5%;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .header nav {
+    gap: 20px;
+  }
+
+  .main-content {
+    padding: 30px 15px;
+  }
+
+  .welcome h1 {
+    font-size: 25px;
+  }
+
+  .summary-card {
+    max-width: 100%;
+  }
+
+  .data-section {
+    padding: 18px 14px;
+  }
+
+  .auth-form {
+    padding: 10px;
+  }
+
+  th,
+  td {
+    padding: 11px 9px;
+    white-space: nowrap;
+  }
+}
