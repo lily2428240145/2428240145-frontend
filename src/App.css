@@ -405,3 +405,98 @@ tbody tr:hover td {
     white-space: nowrap;
   }
 }
+
+
+/* =================================
+   TOMBOL AKSI DASHBOARD
+================================= */
+
+.table-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  min-width: 145px;
+}
+
+.table-actions .action-button,
+.table-actions .delete-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 58px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.table-actions .action-button {
+  background: #2563a6;
+  color: #ffffff;
+  border: none;
+}
+
+.table-actions .action-button:hover {
+  background: #174d85;
+}
+
+.table-actions .delete-button {
+  background: #dc4444;
+  color: #ffffff;
+  border: none;
+}
+
+.table-actions .delete-button:hover {
+  background: #b91c1c;
+}
+
+.table-actions .delete-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Tampilan tabel agar kolom aksi cukup lebar */
+.table-wrapper table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table-wrapper th:last-child,
+.table-wrapper td:last-child {
+  min-width: 155px;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .table-wrapper {
+    overflow-x: auto;
+  }
+
+  .table-wrapper table {
+    min-width: 650px;
+  }
+}
+
+
+.logout-button {
+  border: none;
+  background: #dc4444;
+  color: #ffffff;
+  padding: 9px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.logout-button:hover {
+  background: #b91c1c;
+}

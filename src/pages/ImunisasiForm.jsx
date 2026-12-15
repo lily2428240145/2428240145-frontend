@@ -1,9 +1,11 @@
 
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { getPosyandu } from '../services/api';
+import { Link, useNavigate } from 'react-router-dom';
+import { getPosyandu, createImunisasi } from '../services/api';
 
 function ImunisasiForm() {
+  const navigate = useNavigate();
+
   const [form, setForm] = useState({
     noCatatan: '',
     namaAnak: '',
@@ -19,6 +21,7 @@ function ImunisasiForm() {
   const [posyandu, setPosyandu] = useState([]);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     const fetchPosyandu = async () => {
@@ -54,7 +57,7 @@ function ImunisasiForm() {
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
     setSuccess('');
@@ -63,7 +66,7 @@ function ImunisasiForm() {
       !form.noCatatan.trim() ||
       !form.namaAnak.trim() ||
       form.usiaBulan === '' ||
-      !form.jenisVaksin.trim() ||
+      !form.jenisVaksin ||
       !form.orangTua.nama.trim() ||
       !form.orangTua.telepon.trim() ||
       !form.posyanduId
@@ -72,8 +75,10 @@ function ImunisasiForm() {
       return;
     }
 
-    if (!Number.isInteger(Number(form.usiaBulan)) ||
-        Number(form.usiaBulan) < 0) {
+    if (
+      !Number.isInteger(Number(form.usiaBulan)) ||
+      Number(form.usiaBulan) < 0
+    ) {
       setError('Usia harus berupa angka bulat dan tidak boleh negatif.');
       return;
     }
@@ -83,7 +88,44 @@ function ImunisasiForm() {
       return;
     }
 
-    setSuccess('Validasi berhasil! Form siap dikirim setelah login tersedia.');
+    const token = localStorage.getItem('token');
+
+    if (!token) {
+      navigate('/login');
+      return;
+    }
+
+    try {
+      setLoading(true);
+
+      const dataImunisasi = {
+        ...form,
+        usiaBulan: Number(form.usiaBulan),
+      };
+
+      await createImunisasi(dataImunisasi, token);
+
+      setSuccess('Data imunisasi berhasil disimpan!');
+
+      setForm({
+        noCatatan: '',
+        namaAnak: '',
+        usiaBulan: '',
+        jenisVaksin: '',
+        orangTua: {
+          nama: '',
+          telepon: '',
+        },
+        posyanduId: '',
+      });
+    } catch (err) {
+      setError(
+        err.response?.data?.message ||
+        'Gagal menyimpan data imunisasi. Silakan coba lagi.'
+      );
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -180,7 +222,9 @@ function ImunisasiForm() {
           {error && <p className="form-error">{error}</p>}
           {success && <p className="form-success">{success}</p>}
 
-          <button type="submit">Periksa Data</button>
+          <button type="submit" disabled={loading}>
+            {loading ? 'Menyimpan...' : 'Simpan Data Imunisasi'}
+          </button>
 
           <p className="auth-link">
             <Link to="/">Kembali ke Dashboard</Link>

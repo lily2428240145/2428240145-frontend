@@ -1,59 +1,70 @@
 
+import axios from 'axios';
+
 const API_URL = import.meta.env.VITE_API_URL;
+
+const api = axios.create({
+  baseURL: API_URL,
+  headers: {
+    'Content-Type': 'application/json',
+  },
+});
 
 // Mengambil seluruh data imunisasi
 export async function getImunisasi() {
-  try {
-    const response = await fetch(`${API_URL}/imunisasi`);
+  const response = await api.get('/imunisasi');
+  return response.data;
+}
 
-    if (!response.ok) {
-      throw new Error('Gagal mengambil data imunisasi');
-    }
-
-    return await response.json();
-  } catch (error) {
-    console.error('API Error:', error);
-    throw error;
-  }
+// Mengambil detail satu data imunisasi
+export async function getImunisasiById(id) {
+  const response = await api.get(`/imunisasi/${id}`);
+  return response.data;
 }
 
 // Mengambil daftar Posyandu
 export async function getPosyandu() {
-  try {
-    const response = await fetch(`${API_URL}/posyandu`);
-
-    if (!response.ok) {
-      throw new Error('Gagal mengambil data Posyandu');
-    }
-
-    return await response.json();
-  } catch (error) {
-    console.error('API Error:', error);
-    throw error;
-  }
+  const response = await api.get('/posyandu');
+  return response.data;
 }
 
 // Menambahkan data imunisasi
 export async function createImunisasi(data, token) {
-  try {
-    const response = await fetch(`${API_URL}/imunisasi`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify(data),
-    });
+  const response = await api.post('/imunisasi', data, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
 
-    const result = await response.json();
-
-    if (!response.ok) {
-      throw new Error(result.message || 'Gagal menambahkan data imunisasi');
-    }
-
-    return result;
-  } catch (error) {
-    console.error('API Error:', error);
-    throw error;
-  }
+  return response.data;
 }
+
+// Memperbarui data imunisasi
+export async function updateImunisasi(id, data, token) {
+  const response = await api.put(`/imunisasi/${id}`, data, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  return response.data;
+}
+
+// Menghapus data imunisasi
+export async function deleteImunisasi(id, token) {
+  const response = await api.delete(`/imunisasi/${id}`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  return response.data;
+}
+
+// Login pengguna
+export async function loginUser(data) {
+  const response = await api.post('/auth/login', data);
+  return response.data;
+}
+
+export default api;
